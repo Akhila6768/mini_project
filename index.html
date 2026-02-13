@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SheCook Connect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-bg">
+
+<!-- TOP NAVIGATION -->
+<div class="top-nav">
+    <div class="nav-left"></div>
+
+    <div class="logo-center">
+        SheCook Connect
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="login.html">Login</a>
+    </div>
+</div>
+
+<div class="main-container">
+<!-- LOCATION (Correct Position) -->
+<div class="location-section">
+    <select>
+        <option> Saidabad, Hyderabad</option>
+        <option> Dilsukhnagar</option>
+        <option> Koti</option>
+        <option> Ameerpet</option>
+    </select>
+</div>
+
+
+    <!-- FILTER -->
+    <div class="filter-dropdown">
+    <select id="foodFilter" onchange="filterFood()">
+        <option value="all">All</option>
+        <option value="veg">Veg</option>
+        <option value="nonveg">Non-Veg</option>
+        <option value="breakfast">Breakfast</option>
+    </select>
+</div>
+
+
+    <!-- FOOD LIST -->
+    <div class="food-list">
+
+        <div class="food-card veg">
+            <img src="image2.jpg">
+            <div class="food-details">
+                <h3>Lakshmi Home Kitchen</h3>
+                <p>Veg Meals • 10 m</p>
+            </div>
+            <a href="preorder.html" class="preorder-btn">Pre-Order</a>
+
+        </div>
+
+        <div class="food-card veg">
+            <img src="image3.jpg">
+            <div class="food-details">
+                <h3>Roti & Sabzi</h3>
+                <p>₹70 • 10 m</p>
+            </div>
+            <a href="preorder.html" class="preorder-btn">Pre-Order</a>
+
+        </div>
+
+        <div class="food-card breakfast">
+            <img src="image4.jpg">
+            <div class="food-details">
+                <h3>Down Town Homely Feast</h3>
+                <p>Idli, Vada & Dosa • 10 m</p>
+            </div>
+            <a href="preorder.html" class="preorder-btn">Pre-Order</a>
+
+        </div>
+
+        <div class="food-card nonveg">
+            <img src="image5.jpg">
+            <div class="food-details">
+                <h3>Sania’s Kitchen</h3>
+                <p>Rice & Curry • 10 m</p>
+            </div>
+            <a href="preorder.html" class="preorder-btn">Pre-Order</a>
+
+        </div>
+
+    </div>
+
+</div>
+<script>
+function filterFood() {
+    var value = document.getElementById("foodFilter").value;
+    var cards = document.querySelectorAll(".food-card");
+
+    cards.forEach(function(card) {
+        if (value === "all") {
+            card.style.display = "flex";
+        } 
+        else if (card.classList.contains(value)) {
+            card.style.display = "flex";
+        } 
+        else {
+            card.style.display = "none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>
